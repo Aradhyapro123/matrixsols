@@ -1,0 +1,130 @@
+<!-- orders/templates/orders/topup_list.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Top-up Requests</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f2f6ff;
+      margin: 0;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    table {
+      width: 90%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: center;
+    }
+
+    th {
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      color: white;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    tr:hover {
+      background-color: #eef7ff;
+      transition: 0.3s;
+    }
+
+    a {
+      text-decoration: none;
+      color: #007bff;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    a:hover {
+      color: #0056b3;
+    }
+
+    .no-data {
+      text-align: center;
+      padding: 20px;
+      color: #777;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #4facfe;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      margin-top: 25px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #00c6ff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+  </style>
+</head>
+<body>
+
+  <h1>📋 All Top-up Requests</h1>
+
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Game UID</th>
+      <th>Amount</th>
+      <th>UTR</th>
+      <th>Screenshot</th>
+      <th>Status</th>
+      <th>Created</th>
+    </tr>
+
+    {% for o in orders %}
+    <tr>
+      <td>{{ o.id }}</td>
+      <td>{{ o.game_uid }}</td>
+      <td>₹{{ o.amount }}</td>
+      <td>{{ o.payment_utr }}</td>
+      <td>
+        {% if o.payment_screenshot %}
+          <a href="{{ o.payment_screenshot.url }}" target="_blank">View</a>
+        {% else %}
+          -
+        {% endif %}
+      </td>
+      <td>{{ o.get_status_display }}</td>
+      <td>{{ o.created_at|date:"Y-m-d H:i" }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="7" class="no-data">No requests yet.</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <a href="{% url 'orders:create_topup' %}" class="btn">➕ New Top-up</a>
+
+</body>
+</html>
